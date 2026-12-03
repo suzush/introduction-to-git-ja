@@ -49,4 +49,14 @@ _コマンドライン（CLI）とVS Codeを使って、ゲームを作りなが
 
 ---
 
+日本語翻訳について
+
+本リポジトリは、GitHub Skills が公開している「Introduction to Git」を日本語に翻訳したものです。
+
+Original: skills/introduction-to-git
+
+Original Author: GitHub Skills
+
+本リポジトリは原著作物のライセンスおよび著作権表示を尊重しています。
+
 &copy; 2025 GitHub &bull; [行動規範](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MITライセンス](https://gh.io/mit)

@@ -1,4 +1,4 @@
-name: Step 5
+name: ステップ5
 
 on:
   repository_dispatch:
@@ -15,11 +15,13 @@ env:
 
 jobs:
   find_exercise:
-    name: Find Exercise Issue
+    name: 演習のIssueを検索
     uses: skills/exercise-toolkit/.github/workflows/find-exercise-issue.yml@v0.7.0
+    with:
+      issue-title-text: "演習:"
 
   check_step_work:
-    name: Check step work
+    name: ステップの作業を確認
     runs-on: ubuntu-latest
     needs: [find_exercise]
     env:
@@ -30,17 +32,10 @@ jobs:
     if: ${{ github.event.client_payload.branch_commit_count >= 10 }}
 
     steps:
-      - name: Checkout
+      - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
 
-      - name: Get response templates
-        uses: actions/checkout@v4
-        with:
-          repository: skills/exercise-toolkit
-          path: exercise-toolkit
-          ref: v0.7.3
-
-      - name: Find last comment
+      - name: 最後のコメントを検索
         id: find-last-comment
         uses: peter-evans/find-comment@v3
         with:
@@ -48,24 +43,24 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           direction: last
 
-      - name: Update comment - checking work
+      - name: 作業確認中のコメントに更新
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
-          file: exercise-toolkit/markdown-templates/step-feedback/checking-work.md
+          file: .github/templates/checking-work.md
           edit-mode: replace
 
       # START: Check practical exercise
 
-      - name: Check for high score tracker merge commit
+      - name: ハイスコア管理のマージコミットを確認
         id: check-for-high-score-tracker-merge-commit
         continue-on-error: true
         uses: actions/github-script@v6
         env:
           commit_messages: ${{ toJson(github.event.client_payload.branch_commit_messages) }}
-          keyword: "tracker"
+          keyword: "記録処理"
         with:
           script: |
             // Load commit messages and keyword
@@ -82,13 +77,13 @@ jobs:
             }
             throw new Error(`No commit message contains the keyword '${keyword}'`);
 
-      - name: Check for calculate level commit (FF merge)
+      - name: Fast-forwardマージされたレベル計算のコミットを確認
         id: check-calculate-level-commit
         continue-on-error: true
         uses: actions/github-script@v6
         env:
           commit_messages: ${{ toJson(github.event.client_payload.branch_commit_messages) }}
-          keyword: "calculate level"
+          keyword: "レベルを計算"
         with:
           script: |
             // Load commit messages and keyword
@@ -105,14 +100,14 @@ jobs:
             }
             throw new Error(`No commit message contains the keyword '${keyword}'`);
 
-      - name: Update comment - step results
+      - name: ステップの結果をコメントに反映
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
+          file: .github/templates/step-results-table.md
           vars: |
             step_number: 5
             results_table:
@@ -123,12 +118,12 @@ jobs:
 
       # END: Check practical exercise
 
-      - name: Fail job if not all checks passed
+      - name: すべての確認に合格しなかった場合はジョブを失敗させる
         if: contains(steps.*.outcome, 'failure')
         run: exit 1
 
   post_next_step_content:
-    name: Post next step content
+    name: 次のステップの内容を投稿
     needs: [find_exercise, check_step_work]
     runs-on: ubuntu-latest
     env:
@@ -136,42 +131,35 @@ jobs:
       ISSUE_NUMBER: ${{ needs.find_exercise.outputs.issue-number }}
 
     steps:
-      - name: Checkout
+      - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
 
-      - name: Get response templates
-        uses: actions/checkout@v4
-        with:
-          repository: skills/exercise-toolkit
-          path: exercise-toolkit
-          ref: v0.7.3
-
-      - name: Create comment - step finished
+      - name: ステップ完了のコメントを投稿
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
-          file: exercise-toolkit/markdown-templates/step-feedback/step-finished-prepare-next-step.md
+          file: .github/templates/step-finished-prepare-next-step.md
           vars: |
             next_step_number: 6
 
-      - name: Create comment - add step content
+      - name: ステップの内容をコメントに追加
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           file: ${{ env.STEP_6_FILE }}
 
-      - name: Create comment - watching for progress
+      - name: 進捗確認用のコメントを投稿
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
-          file: exercise-toolkit/markdown-templates/step-feedback/watching-for-progress.md
+          file: .github/templates/watching-for-progress.md
 
-      - name: Disable current workflow and enable next one
+      - name: 現在のワークフローを無効化し、次のワークフローを有効化
         run: |
           gh workflow disable "${{github.workflow}}"
-          gh workflow enable "Step 6"
+          gh workflow enable "ステップ6"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

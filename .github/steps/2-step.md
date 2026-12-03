@@ -12,8 +12,8 @@ Gitのワークフローには、主に3つの領域があります。
 
 ```mermaid
 graph LR
-  A[Working Directory] -->|git add| B[Staging Area]
-  B -->|git commit| C[Repository]
+  A[作業ディレクトリ] -->|git add| B[ステージングエリア]
+  B -->|git commit| C[リポジトリ]
   C -->|git checkout| A
 ```
 
@@ -81,7 +81,7 @@ Gitには多くの操作がありますが、ローカルプロジェクトで�
 1. 変更をリポジトリの履歴にコミットします。これでプロジェクトの履歴が始まります！:octocat:
 
    ```bash
-   git commit -m "Initial commit"
+   git commit -m "最初のコミット"
    ```
 
    <img width="500px" src="https://github.com/user-attachments/assets/da92ec36-8a89-4e8b-9592-c55e6f09b7af"/>
@@ -125,7 +125,7 @@ Gitには多くの操作がありますが、ローカルプロジェクトで�
 1. コミットメッセージを入力し、**コミット**ボタンを押します。
 
    ```txt
-   Start game documentation
+   ゲームのドキュメントを追加
    ```
 
    <img width="350px" src="https://github.com/user-attachments/assets/fc80aa05-0f1f-4c68-8e8a-95cd9d41321b"/>
@@ -144,7 +144,7 @@ Gitには多くの操作がありますが、ローカルプロジェクトで�
 1. 変更をステージングし、次のメッセージでコミットします。
 
    ```txt
-   Start developer docs
+   開発者向けドキュメントを追加
    ```
 
    <img width="350px" src="https://github.com/user-attachments/assets/c2301467-c3e7-43fa-95d8-bdaf64ded337"/>

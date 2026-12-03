@@ -28,7 +28,7 @@ _コマンドライン（CLI）とVS Codeを使って、ゲームを作りなが
 
 演習を自分のアカウントにコピーしたら、お気に入りのOctocat（Mona）が最初のレッスンを準備するまで**約20秒**待ち、ページを**再読み込み**してください。
 
-[![](https://img.shields.io/badge/演習をコピー-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=suzush&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git-ja&description=Exercise:+Introduction+to+Git&visibility=public)
+[![](https://img.shields.io/badge/演習をコピー-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=suzush&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git-ja&description=Git%E5%85%A5%E9%96%80&visibility=public)
 
 <details>
 <summary>うまくいかない場合 🤷</summary><br/>
@@ -53,9 +53,9 @@ _コマンドライン（CLI）とVS Codeを使って、ゲームを作りなが
 
 本リポジトリは、GitHub Skills が公開している「Introduction to Git」を日本語に翻訳したものです。
 
-Original: skills/introduction-to-git
+原著リポジトリ: skills/introduction-to-git
 
-Original Author: GitHub Skills
+原著作者: GitHub Skills
 
 本リポジトリは原著作物のライセンスおよび著作権表示を尊重しています。
 

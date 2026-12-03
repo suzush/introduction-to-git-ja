@@ -161,20 +161,20 @@ gitGraph LR:
 
    ```bash
    git add src/index.js
-   git commit -m "Add new variable for tracking high score"
+   git commit -m "ハイスコア管理用の変数を追加"
    ```
 
 1. 61行目にローカルストレージからスコアを読み込むコードを追加し、コミットします。
 
    ```js
-   // Load high score from localStorage
+   // localStorageからハイスコアを読み込む
    highScore = parseInt(localStorage.getItem("stackOverflownHighScore")) || 0;
    document.getElementById("high-score").textContent = highScore;
    ```
 
    ```bash
    git add src/index.js
-   git commit -m "Add loading of stored high score"
+   git commit -m "保存済みのハイスコアを読み込む"
    ```
 
 1. 313行目の`updateScore`関数を置き換えて、ハイスコアを記録するようにし、コミットします。
@@ -183,7 +183,7 @@ gitGraph LR:
    function updateScore() {
      document.getElementById("score").textContent = score;
 
-     // Update high score if current score exceeds it
+     // 現在のスコアがハイスコアを超えたら更新する
      if (score > highScore) {
        highScore = score;
        document.getElementById("high-score").textContent = highScore;
@@ -194,7 +194,7 @@ gitGraph LR:
 
    ```bash
    git add src/index.js
-   git commit -m "Add logic to keep track of highest score"
+   git commit -m "ハイスコアを記録する処理を追加"
    ```
 
 1. もう一度履歴のグラフを確認します。フィーチャーブランチに`main`より3つ多くコミットがあり、現在の位置を示す`HEAD`が付いています。
@@ -216,7 +216,7 @@ gitGraph LR:
    > 🪧 **注**: 学習のため、ブランチの履歴が見えるように「Fast-forwardしない」方法を使います。履歴の図がより分かりやすくなります。
 
    ```bash
-   git merge --no-ff fix-incomplete-high-score -m "Fix high score tracker"
+   git merge --no-ff fix-incomplete-high-score -m "ハイスコアの記録処理を修正"
    ```
 
    <img width="500px" src="https://github.com/user-attachments/assets/6ee45d40-e25c-4c03-907c-063d57273a7e"/>
@@ -265,7 +265,7 @@ gitGraph LR:
    コミットメッセージ:
 
    ```txt
-   Add element to display current level
+   現在のレベルを表示する要素を追加
    ```
 
 1. レベルカウンターを追加するために`index.js`を開きます。
@@ -280,7 +280,7 @@ gitGraph LR:
    コミットメッセージ:
 
    ```txt
-   Add variables for level and clear counter
+   レベルとクリア回数の変数を追加
    ```
 
 1. 273行目の`checkPatternMatch`関数を次の内容に置き換え、変更をコミットします。
@@ -310,7 +310,7 @@ gitGraph LR:
    コミットメッセージ:
 
    ```txt
-   Add logic to calculate level
+   レベルを計算する処理を追加
    ```
 
 1. **グラフ**パネルで、追加したコミット、以前のブランチ、最初のコミットを含む履歴全体を確認します。

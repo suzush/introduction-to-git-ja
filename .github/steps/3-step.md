@@ -20,9 +20,9 @@ config:
   theme: 'forest'
 ---
 gitGraph
-   commit id: "9c6ef8a Initial commit"
-   commit id: "16ac970 Start game documentation"
-   commit id: "762ac02 Start developer docs" tag: "HEAD"
+   commit id: "9c6ef8a 最初のコミット"
+   commit id: "16ac970 ゲームのドキュメントを追加"
+   commit id: "762ac02 開発者向けドキュメントを追加" tag: "HEAD"
 ```
 
 ### よく使うGitコマンドは？
@@ -60,7 +60,7 @@ gitGraph
 
    > 🪧 **注**: 履歴が長くなる次のステップでは、より興味深い図になります。
 
-1. `Initial commit`の**Commit ID**をコピーします。長い形式でも短い形式でも使えます。
+1. `最初のコミット`の**コミットID（Commit ID）**をコピーします。長い形式でも短い形式でも使えます。
 
 1. コピーしたIDを使って、以前のバージョンに切り替えます。
 

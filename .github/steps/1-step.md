@@ -74,7 +74,7 @@ Gitの練習を始めるために、まずは設定済みの開発環境を開�
 
    > 🪧 **注**: 通常、[GitHub Codespace](https://github.com/features/codespaces)にはリポジトリのコードと必要な設定が自動的に含まれます。この演習では、一から練習できるように設定を変更しています。
 
-1. **Repository**欄が演習のコピー先になっていて、元のリポジトリではないことを確認し、緑色の**Create Codespace**ボタンをクリックします。
+1. **Repository（リポジトリ）**欄が演習のコピー先になっていて、元のリポジトリではないことを確認し、緑色の**Create Codespace（Codespaceを作成）**ボタンをクリックします。
 
    - ✅ 自分のコピー: `/{{full_repo_name}}`
    - ❌ 元のリポジトリ: `/skills/introduction-to-git`
@@ -97,7 +97,7 @@ Gitの練習を始めるために、まずは設定済みの開発環境を開�
 
 まずはコマンドラインインターフェース（CLI）でGitを使ってみましょう。CLIはGitのすべての機能を利用できる、最も強力な方法です。
 
-1. 統合ターミナルが表示されていない場合は、`Ctrl+Shift+P`を押し、`View: Toggle Terminal`を検索して選択します。
+1. 統合ターミナルが表示されていない場合は、`Ctrl+Shift+P`を押し、コマンドパレットで`View: Toggle Terminal（ターミナルの表示切り替え）`を検索して選択します。
 
    <img width="500px" src="https://github.com/user-attachments/assets/4bbf918a-f87c-4875-b7fd-61d8b16a70e1"/>
 

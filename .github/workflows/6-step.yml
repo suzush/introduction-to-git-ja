@@ -1,4 +1,4 @@
-name: Step 6 # Last step of the exercise
+name: ステップ6 # 演習の最終ステップ
 
 on:
   issue_comment:
@@ -15,11 +15,13 @@ env:
 
 jobs:
   find_exercise:
-    name: Find Exercise Issue
+    name: 演習のIssueを検索
     uses: skills/exercise-toolkit/.github/workflows/find-exercise-issue.yml@v0.7.0
+    with:
+      issue-title-text: "演習:"
 
   post_review_content:
-    name: Post review content
+    name: レビュー内容を投稿
     needs: [find_exercise]
     runs-on: ubuntu-latest
     env:
@@ -27,39 +29,86 @@ jobs:
       ISSUE_NUMBER: ${{ needs.find_exercise.outputs.issue-number }}
 
     steps:
-      - name: Checkout
+      - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
 
-      - name: Get response templates
-        uses: actions/checkout@v4
-        with:
-          repository: skills/exercise-toolkit
-          path: exercise-toolkit
-          ref: v0.7.3
-
-      - name: Create comment - step finished - final review next
+      - name: 最終レビュー前のコメントを投稿
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
-          file: exercise-toolkit/markdown-templates/step-feedback/lesson-review.md
+          file: .github/templates/lesson-review.md
 
-      - name: Create comment - add review content
+      - name: レビュー内容をコメントに追加
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           file: ${{ env.REVIEW_FILE }}
 
-      - name: Disable current workflow
+      - name: 現在のワークフローを無効化
         run: gh workflow disable "${{github.workflow}}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   finish_exercise:
-    name: Finish Exercise
+    name: 演習を完了
     needs: [find_exercise, post_review_content]
-    uses: skills/exercise-toolkit/.github/workflows/finish-exercise.yml@v0.7.0
-    with:
-      issue-url: ${{ needs.find_exercise.outputs.issue-url }}
-      exercise-title: "Git入門"
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: 日本語の完了メッセージを作成
+        id: build-finish-message
+        uses: skills/action-text-variables@v3
+        with:
+          template-file: .github/templates/exercise-finished.md
+          template-vars: |
+            login: ${{ github.actor }}
+            repo_full_name: ${{ github.repository }}
+
+      - name: 完了メッセージを投稿してIssueをクローズ
+        uses: actions/github-script@v7
+        env:
+          ISSUE_NUMBER: ${{ needs.find_exercise.outputs.issue-number }}
+          FINISH_MESSAGE: ${{ steps.build-finish-message.outputs.updated-text }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(process.env.ISSUE_NUMBER),
+              body: process.env.FINISH_MESSAGE
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(process.env.ISSUE_NUMBER),
+              state: "closed"
+            });
+
+      - name: 日本語の完了READMEを作成
+        id: build-finished-readme
+        uses: skills/action-text-variables@v3
+        with:
+          template-file: .github/templates/exercise-finished-readme.md
+          template-vars: |
+            exercise_title: Git入門
+            login: ${{ github.actor }}
+            issue_url: ${{ needs.find_exercise.outputs.issue-url }}
+            repository_url: https://github.com/${{ github.repository }}
+
+      - name: READMEを更新
+        env:
+          README_TEXT: ${{ steps.build-finished-readme.outputs.updated-text }}
+        run: printf '%s\n' "$README_TEXT" > README.md
+
+      - name: READMEの更新をコミット
+        uses: EndBug/add-and-commit@v9
+        with:
+          add: "README.md"
+          message: "演習完了のREADMEを更新"
+          default_author: github_actions

@@ -1,4 +1,4 @@
-name: Step 0 # Start Exercise
+name: ステップ0 # 演習開始
 
 on:
   push:
@@ -17,61 +17,102 @@ jobs:
   start_exercise:
     if: |
       !github.event.repository.is_template
-    name: Start Exercise
+    name: 演習を開始
     uses: skills/exercise-toolkit/.github/workflows/start-exercise.yml@v0.7.0
     with:
       exercise-title: "Git入門"
+      issue-title-prefix: "演習: "
       intro-message: "コマンドライン（CLI）とVS Codeを使って、ゲームを作りながらGitによるバージョン管理を学びます"
 
   replace_exercise_name:
-    name: Replace exercise name in .devcontainer.json
+    name: .devcontainer.jsonの演習名を置き換え
     runs-on: ubuntu-latest
     needs: [start_exercise]
+    env:
+      ISSUE_NUMBER: ${{ needs.start_exercise.outputs.issue-number }}
     
     steps:
-      - name: Checkout
+      - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Pull latest changes
+      - name: 最新の変更を取得
         run: git pull origin main
 
-      - name: Replace exercise name
+      - name: 演習名を置き換え
         env:
           RepositoryName: ${{ github.event.repository.name }}
         run: |
           SETTINGS_FILE=".devcontainer/devcontainer.json"
           sed -i "s/\${RepoName}/${RepositoryName}/g" "$SETTINGS_FILE"
 
-      - name: Commit updated devcontainer.json
+      - name: 日本語のREADMEを作成
+        id: build-readme
+        uses: skills/action-text-variables@v3
+        with:
+          template-file: .github/templates/exercise-started-readme.md
+          template-vars: |
+            title: Git入門
+            login: ${{ github.actor }}
+            issue_url: ${{ needs.start_exercise.outputs.issue-url }}
+
+      - name: READMEを更新
+        env:
+          README_TEXT: ${{ steps.build-readme.outputs.updated-text }}
+        run: printf '%s\n' "$README_TEXT" > README.md
+
+      - name: 日本語の歓迎メッセージを作成
+        id: build-welcome
+        uses: skills/action-text-variables@v3
+        with:
+          template-file: .github/templates/exercise-welcome.md
+          template-vars: |
+            title: Git入門
+            login: ${{ github.actor }}
+            intro_message: コマンドライン（CLI）とVS Codeを使って、ゲームを作りながらGitによるバージョン管理を学びます
+
+      - name: Issueの本文を日本語に更新
+        uses: actions/github-script@v7
+        env:
+          ISSUE_BODY: ${{ steps.build-welcome.outputs.updated-text }}
+        with:
+          script: |
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(process.env.ISSUE_NUMBER),
+              body: process.env.ISSUE_BODY
+            });
+
+      - name: 更新したdevcontainer.jsonをコミット
         uses: EndBug/add-and-commit@v9
         with:
           add: ".devcontainer/devcontainer.json"
-          message: "Set repository name"
+          message: "リポジトリ名を設定"
+          default_author: github_actions
+
+      - name: READMEの更新をコミット
+        uses: EndBug/add-and-commit@v9
+        with:
+          add: "README.md"
+          message: "演習開始のREADMEを更新"
           default_author: github_actions
 
   post_next_step_content:
-    name: Post next step content
+    name: 次のステップの内容を投稿
     runs-on: ubuntu-latest
-    needs: [start_exercise]
+    needs: [start_exercise, replace_exercise_name]
     env:
       ISSUE_NUMBER: ${{ needs.start_exercise.outputs.issue-number }}
       ISSUE_REPOSITORY: ${{ github.repository }}
 
     steps:
-      - name: Checkout
+      - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
 
-      - name: Get response templates
-        uses: actions/checkout@v4
-        with:
-          repository: skills/exercise-toolkit
-          path: exercise-toolkit
-          ref: v0.7.3
-
-      - name: Create comment - add step content
+      - name: ステップの内容をコメントに追加
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
@@ -81,15 +122,15 @@ jobs:
             login: ${{ github.actor }}
             full_repo_name: ${{ github.repository }}
 
-      - name: Create comment - watching for progress
+      - name: 進捗確認用のコメントを投稿
         uses: GrantBirki/comment@v2.1.1
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
-          file: exercise-toolkit/markdown-templates/step-feedback/watching-for-progress.md
+          file: .github/templates/watching-for-progress.md
 
-      - name: Enable next step workflow
+      - name: 次のステップのワークフローを有効化
         run: |
-          gh workflow enable "Step 1"
+          gh workflow enable "ステップ1"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

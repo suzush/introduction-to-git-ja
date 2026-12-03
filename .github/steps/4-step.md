@@ -88,7 +88,7 @@ Gitは記号と色を使ってファイルの変更を表示します。
 1. 次のメッセージで変更をコミットします。
 
    ```md
-   git commit -m "Add element for showing high score"
+   git commit -m "ハイスコア表示を追加"
    ```
 
    <img width="500px" src="https://github.com/user-attachments/assets/8381b943-ca22-4b22-97b5-4520e174fc4c"/>
@@ -143,7 +143,7 @@ Gitは記号と色を使ってファイルの変更を表示します。
 1. 次のメッセージで変更をコミットします。
 
    ```txt
-   Make null pointer pattern easier to complete
+   ヌルポインターのパターンをそろえやすくする
    ```
 
 1. 新しいコミットがリポジトリに追加されると、Monaが作業を確認します。少し待ってコメントを確認しましょう。進捗状況と次のステップが返信されます。

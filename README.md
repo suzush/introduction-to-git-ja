@@ -53,6 +53,8 @@ _コマンドライン（CLI）とVS Codeを使って、ゲームを作りなが
 
 本リポジトリは、GitHub Skills が公開している「Introduction to Git」を日本語に翻訳したものです。
 
+翻訳にAIを利用しています。
+
 原著リポジトリ: skills/introduction-to-git
 
 原著作者: GitHub Skills

@@ -1,107 +1,107 @@
-## Step 1: Introduction to Git Version Control
+## ステップ1: Gitによるバージョン管理の紹介
 
-You've been working on a project and realized organizing backups has become difficult. And, since everyone shares updates differently, collaborating with them is very confusing.
+プロジェクトに取り組むうちに、バックアップの整理が難しくなってきました。さらに、更新内容の共有方法が人によって異なるため、共同作業も混乱しがちです。
 
-After some quick searching, you learned about [Git](https://git-scm.com/). Supposedly, it makes keeping track of changes and collaborating with others easy. It removes the confusion of older methods like file naming conventions, share drives, and emailed copies of files.
+少し調べて、[Git](https://git-scm.com/)を知りました。Gitを使うと、変更の記録や他の人との共同作業が簡単になるようです。ファイル名の付け方、共有ドライブ、メールでファイルをやりとりするといった従来の方法で起きる混乱も解消できます。
 
 > [!IMPORTANT]
-> This exercise teaches Git usage on a machine with it already installed.
-> If you want to install it on your own computer, we recommend the official [Git site](https://git-scm.com) for installation guides, since there are many computer configurations.
+> この演習では、Gitがすでにインストールされたマシンでの使い方を学びます。
+> 自分のコンピューターにインストールする場合は、コンピューターの構成によって手順が異なるため、公式の[Gitサイト](https://git-scm.com)にあるインストールガイドをおすすめします。
 
-### 📖 Theory: What is Version Control?
+### 📖 理論: バージョン管理とは？
 
-Version control systems solve common problems developers face when managing code changes over time. Issues like:
+バージョン管理システムは、コードの変更を長期にわたって管理するときに開発者が直面する、次のようなよくある問題を解決します。
 
-- Backup and Recovery
-- Sandboxed Experimentation
-- Parallel development
-- Locked files
-- File duplication
-- Conflicting changes
-- Team collaboration
+- バックアップと復元
+- 影響を隔離した試行錯誤
+- 並行開発
+- ファイルのロック
+- ファイルの重複
+- 変更の衝突
+- チームでの共同作業
 
-If you have ever experienced any of the below situations, you might like Git version control! 😎
+次のような経験があるなら、Gitによるバージョン管理が役立つでしょう！😎
 
 - `my-project-final-v2-really3.zip`
-- "When did that stop working? I didn't change anything!" (but you know you did)
-- "The file is locked. I'll work on a copy until he gets back on Monday."
-- "Which email had v2 in it? I think the one from last Wednesday."
+- 「いつ動かなくなったんだろう？何も変えていないのに！」（でも、変えたことは覚えている）
+- 「ファイルがロックされている。月曜日に戻ってくるまでコピーで作業しよう。」
+- 「v2が添付されていたメールはどれだっけ？先週の水曜日のメールかな。」
 
-### What is "Git" version control?
+### 「Git」によるバージョン管理とは？
 
-Git is a [distributed version control system](https://en.wikipedia.org/wiki/Distributed_version_control), meaning each developer has a complete copy of the project history. This differs from centralized systems where there is only one copy in a shared location.
+Gitは[分散型バージョン管理システム](https://en.wikipedia.org/wiki/Distributed_version_control)です。つまり、各開発者がプロジェクトの履歴をすべて含む完全なコピーを持ちます。共有場所にコピーが1つだけある集中型システムとは異なります。
 
-This provides advantages like:
+これにより、次のような利点があります。
 
-- Working offline - Most operations are processed locally.
-- Increased robustness - Distributed copies act as backups.
-- Flexible workflows - Developer can use their own processes and tooling.
+- オフラインでの作業: ほとんどの操作はローカルで処理されます。
+- 高い堅牢性: 分散したコピーがバックアップの役割を果たします。
+- 柔軟なワークフロー: 開発者は自分に合った手順やツールを使えます。
 
-### How do I use Git?
+### Gitはどう使うの？
 
-Git is an [open-source](https://en.wikipedia.org/wiki/Open_source) tool built by developers for developers. As such, the community has consistently developed features to cover most needs.
+Gitは開発者が開発者のために作った[オープンソース](https://en.wikipedia.org/wiki/Open_source)のツールです。コミュニティによって、さまざまなニーズに応える機能が継続的に追加されています。
 
-For example, the community has streamlined Git into nearly all development workflows. Here are a few:
+たとえば、Gitはほぼすべての開発ワークフローで使いやすくなっています。一般的な使い方をいくつか紹介します。
 
-- **Command Line Interface (CLI)** - The original tool and source of all functionality.
-- **Code Editors** - Alongside your favorite coding editors/tools. Examples:
+- **コマンドラインインターフェース（CLI）**: Gitの基本となるツールで、すべての機能を利用できます。
+- **コードエディター**: 普段使っているコードエディターや開発ツールと連携できます。例:
   - Visual Studio Code
-  - JetBrains IDEs
+  - JetBrains IDE
   - Xcode
   - Emacs/VIM
-- **Hosting Services** - Centralized Git Hosts, with online editing through the web browser. Examples:
+- **ホスティングサービス**: Gitリポジトリをオンラインで管理し、ブラウザーから編集できます。例:
   - GitHub
   - GitLab
   - Gitea
   - Azure DevOps
   - AWS CodeCommit
   - BitBucket
-- **Desktop Applications** - Friendly graphical interfaces. Examples:
+- **デスクトップアプリケーション**: 使いやすいグラフィカルインターフェースを提供します。例:
   - GitHub Desktop
   - Sourcetree
   - TortoiseGit
   - GitKraken
   - Git Butler
-  - And many more: https://git-scm.com/tools/guis
+  - その他多数: https://git-scm.com/tools/guis
 
-### ⌨️ Activity: Open the sample project
+### ⌨️ アクティビティ: サンプルプロジェクトを開く
 
-To start practicing Git, let's first open a pre-configured development environment and explore the sample project.
+Gitの練習を始めるために、まずは設定済みの開発環境を開き、サンプルプロジェクトを確認しましょう。
 
-1. Right-click the below button to open the **Create Codespace** page in a new tab. Use the default configuration.
+1. 下のボタンを右クリックして、新しいタブで**Codespaceの作成**ページを開きます。既定の設定を使ってください。
 
-   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/{{full_repo_name}}?quickstart=1)
+   [![GitHub Codespacesで開く](https://github.com/codespaces/badge.svg)](https://codespaces.new/{{full_repo_name}}?quickstart=1)
 
-   > 🪧 **Note**: Typically a [GitHub Codespace](https://github.com/features/codespaces) automatically includes the repository code and all required settings. This is a modified experience so you can practice from scratch.
+   > 🪧 **注**: 通常、[GitHub Codespace](https://github.com/features/codespaces)にはリポジトリのコードと必要な設定が自動的に含まれます。この演習では、一から練習できるように設定を変更しています。
 
-1. Confirm the **Repository** field is your copy of the exercise, not the original, then click the green **Create Codespace** button.
+1. **Repository**欄が演習のコピー先になっていて、元のリポジトリではないことを確認し、緑色の**Create Codespace**ボタンをクリックします。
 
-   - ✅ Your copy: `/{{full_repo_name}}`
-   - ❌ Original: `/skills/introduction-to-git`
+   - ✅ 自分のコピー: `/{{full_repo_name}}`
+   - ❌ 元のリポジトリ: `/skills/introduction-to-git`
 
-1. Wait a moment for Visual Studio Code to load in your browser.
+1. ブラウザーでVisual Studio Codeが読み込まれるまで少し待ちます。
 
-1. In the left navigation tabs, select **File Explorer** to show the files. Right-click on `src/index.html` and select **Show Preview** to see our sample game in action.
+1. 左側のナビゲーションで**エクスプローラー**を選び、ファイルを表示します。`src/index.html`を右クリックして**プレビューの表示**を選ぶと、サンプルゲームを確認できます。
 
-   > ❗️ **Warning**: Don't make any changes!
-   > We have not added version control yet! 😱
+   > ❗️ **警告**: まだ何も変更しないでください！
+   > まだバージョン管理を始めていません！😱
 
    <img width="350px" src="https://github.com/user-attachments/assets/c5f60f24-27fb-4670-ab0a-c00aa723672c"/><br/>
 
    <img width="500px" src="https://github.com/user-attachments/assets/a20529f3-8e42-464b-8d84-b0880dd14383"/>
 
 > [!TIP]
-> Feel free to leave the game open and give it more trial-runs as we make changes! 🧑‍🚀
+> ゲームは開いたままにしておいて、変更を加えながら何度でも試してみてください！🧑‍🚀
 
-### ⌨️ Activity 2: Git in the CLI
+### ⌨️ アクティビティ2: CLIでGitを使う
 
-Let's start with using Git in the command line interface (CLI). This is the source of all Git functionality and most powerful option.
+まずはコマンドラインインターフェース（CLI）でGitを使ってみましょう。CLIはGitのすべての機能を利用できる、最も強力な方法です。
 
-1. If the integrated terminal is not already available, open it using `Ctrl+Shift+P` then searching for and selecting `View: Toggle Terminal`
+1. 統合ターミナルが表示されていない場合は、`Ctrl+Shift+P`を押し、`View: Toggle Terminal`を検索して選択します。
 
    <img width="500px" src="https://github.com/user-attachments/assets/4bbf918a-f87c-4875-b7fd-61d8b16a70e1"/>
 
-1. Show the currently installed version of Git, to verify it is installed.
+1. Gitがインストールされていることを確認するため、現在のバージョンを表示します。
 
    ```bash
    git --version
@@ -109,7 +109,7 @@ Let's start with using Git in the command line interface (CLI). This is the sour
 
    <img width="500px" src="https://github.com/user-attachments/assets/0e09991b-829f-4028-b951-87bc5fa47bfc"/>
 
-1. Show the Git help documentation.
+1. Gitのヘルプドキュメントを表示します。
 
    ```bash
    git --help
@@ -117,30 +117,30 @@ Let's start with using Git in the command line interface (CLI). This is the sour
 
    <img width="500px" src="https://github.com/user-attachments/assets/c447adf3-9cc1-4106-9a49-f2bf705d396c"/>
 
-### ⌨️ Activity 3: Set your Git identity
+### ⌨️ アクティビティ3: Gitのユーザー情報を設定する
 
-Before we can start versioning our game, let's provide Git our identity so it can associate us as the author for any changes.
+ゲームをバージョン管理する前に、変更の作成者として記録されるよう、Gitにユーザー情報を設定しましょう。
 
 > [!WARNING]
-> Git stores the author name and email in the history, which is visible to anyone with access to the repository. GitHub provides an optional [noreply email address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) you may enable from your account [email settings](https://github.com/settings/emails).
+> Gitは作成者名とメールアドレスを履歴に保存します。リポジトリにアクセスできる人なら誰でも確認できます。GitHubでは、アカウントの[メール設定](https://github.com/settings/emails)から有効にできる、任意の[noreplyメールアドレス](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address)が用意されています。
 
-1. Set your display name.
+1. 表示名を設定します。
 
-   ⚠️ Don't forget to replace `First` and `Last`!
+   ⚠️ `First`と`Last`は自分の名前に置き換えてください！
 
    ```bash
    git config --global user.name "First Last"
    ```
 
-1. Set your email address. For additional privacy, consider enabling your noreply address in your account [email settings](https://github.com/settings/emails) to keep your personal email private.
+1. メールアドレスを設定します。個人のメールアドレスを公開したくない場合は、アカウントの[メール設定](https://github.com/settings/emails)でnoreplyアドレスを有効にすることも検討してください。
 
-   ⚠️ Don't forget to replace `me@example.com`!
+   ⚠️ `me@example.com`は自分のメールアドレスに置き換えてください！
 
    ```bash
    git config --global user.email "me@example.com"
    ```
 
-1. Confirm the changes by viewing the configuration.
+1. 設定を表示して、変更内容を確認します。
 
    ```bash
    git config --global --list
@@ -148,14 +148,14 @@ Before we can start versioning our game, let's provide Git our identity so it ca
 
    <img width="500px" src="https://github.com/user-attachments/assets/62688039-3601-4a23-8f61-408210faff0a"/>
 
-1. With your author details configured, Mona should already be busy checking your work. Give her a moment and keep watch in the comments. You will see her respond with progress info and the next steps.
+1. 作成者情報の設定ができたら、Monaが作業を確認しているはずです。少し待ってコメントを確認しましょう。進捗状況と次のステップが返信されます。
 
 > [!TIP]
-> You can also change your username and email per project, if you have multiple accounts. On an **existing** project repository, use `--local` instead of `--global`.
+> 複数のアカウントを使っている場合、プロジェクトごとにユーザー名とメールアドレスを変更することもできます。**既存の**プロジェクトリポジトリでは、`--global`の代わりに`--local`を使ってください。
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>うまくいかない場合 🤷</summary><br/>
 
-- Make sure you replace "First Last" and "me@example.com" with your actual information.
+- `"First Last"`と`"me@example.com"`を自分の情報に置き換えたことを確認してください。
 
 </details>

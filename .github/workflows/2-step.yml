@@ -139,11 +139,11 @@ jobs:
           vars: |
             step_number: 2
             results_table:
-              - description: "Created initial commit"
+              - description: "最初のコミットを作成する"
                 passed: ${{ steps.check-for-initial-commit.outcome == 'success' }}
-              - description: "Created game docs commit"
+              - description: "ゲームのドキュメントをコミットする"
                 passed: ${{ steps.check-for-game-docs-commit.outcome == 'success' }}
-              - description: "Created developer docs commit"
+              - description: "開発者向けドキュメントをコミットする"
                 passed: ${{ steps.check-for-game-docs-commit.outcome == 'success' }}
 
       # END: Check practical exercise

@@ -1,34 +1,34 @@
-## Step 5: Working with Branches
+## ステップ5: ブランチを使う
 
-With our game now tracked, we know it is easy to return to a working version. And since we can see the exact changes we are committing to history, we know nothing unrelated will be included.
+ゲームがGitで管理されるようになり、動作するバージョンに戻せることが分かりました。また、コミットする変更を正確に確認できるため、関係のない変更が履歴に含まれる心配もありません。
 
-But now, that brings up more questions! 😱
+ただし、ここでいくつか疑問が浮かびます！😱
 
-"How do I prevent a messy history?"
+「履歴が複雑になるのをどう防げばいい？」
 
-"How do I avoid non-working versions in the history from incomplete work?"
+「未完成の作業で動かないバージョンが履歴に入るのをどう避ければいい？」
 
-"What if I need to work on multiple features/fixes at the same time?"
+「複数の機能や修正を同時に進めるには？」
 
-### 📖 Theory: Understanding Branches
+### 📖 理論: ブランチを理解する
 
-Branches in Git are lightweight pointers (like labels) to specific commits. This allows working on a dependent version without influencing the original, which is great for parallel feature development and collaboration.
+Gitのブランチは、特定のコミットを指す軽量なポインター（ラベルのようなもの）です。元のバージョンに影響を与えずに分岐した状態で作業できます。機能を並行して開発したり、共同作業したりするのに便利です。
 
-Key Concepts:
+主な用語:
 
-- **`main` Branch**: Usually the trusted working version, and the first branch. (historically called `master`)
-- **Feature Branch**: A safe isolated space to develop without affecting the trusted version.
-- **Merging**: Combining changes from different branches.
+- **`main`ブランチ**: 通常、信頼できる動作バージョンとして使われる最初のブランチです（以前は`master`と呼ばれていました）。
+- **フィーチャーブランチ**: 信頼できるバージョンに影響を与えず、安全に開発するための分離された作業場所です。
+- **マージ**: 異なるブランチの変更を統合することです。
 
-### How do you combine branches?
+### ブランチを統合する方法
 
-There are multiple strategies for organizing commits. Usually, all in the name of different styles of organization, transparency, and traceability. Let's introduce the most common.
+コミットを整理する方法はいくつかあります。整理のスタイル、透明性、追跡しやすさに応じて使い分けます。よく使われる方法を紹介します。
 
-**Fast-forward merge**: Move the new commits from the child branch onto the parent branch.
+**Fast-forwardマージ**: 子ブランチの新しいコミットを親ブランチに進めます。
 
 <div align="center">
 
-**Before:** Original
+**前: 元の状態**
 
 ```mermaid
 gitGraph LR:
@@ -39,7 +39,7 @@ gitGraph LR:
    commit id: "D"
 ```
 
-**After:** Fast Forward Merge
+**後: Fast-forwardマージ**
 
 ```mermaid
 gitGraph LR:
@@ -51,14 +51,13 @@ gitGraph LR:
 
 </div>
 
-**Merge commit**: Apply the changes as a single new commit on the parent branch. Leave the child branch in the network for traceability.
+**マージコミット**: 子ブランチの変更を親ブランチに1つの新しいコミットとして適用します。追跡できるように、子ブランチの履歴を残します。
 
 <div align="center">
 
-**Before:** Original
+**前: 元の状態**
 
 ```mermaid
-
 gitGraph LR:
    commit id: "A"
    commit id: "B"
@@ -68,11 +67,10 @@ gitGraph LR:
    checkout main
 ```
 
-**After:** Merge Commit
+**後: マージコミット**
 
 ```mermaid
 gitGraph LR:
-
    commit id: "A"
    commit id: "B"
    branch feature
@@ -84,11 +82,11 @@ gitGraph LR:
 
 </div>
 
-**Squash merge**: Collapse the commits from one branch into a single new commit on the other branch.
+**Squashマージ**: 一方のブランチにある複数のコミットを、もう一方のブランチに1つの新しいコミットとしてまとめます。
 
 <div align="center">
 
-**Before:** Original
+**前: 元の状態**
 
 ```mermaid
 gitGraph LR:
@@ -99,7 +97,7 @@ gitGraph LR:
    commit id: "D"
 ```
 
-**After:** Squash Commit
+**後: Squashマージ**
 
 ```mermaid
 gitGraph LR:
@@ -110,27 +108,27 @@ gitGraph LR:
 
 </div>
 
-### What are the important Git commands?
+### よく使うGitコマンドは？
 
-- `git branch my-new-feature` - Start a branch from the current branch.
-- `git checkout my-new-feature` - Change your working directory to a different version from the repository history.
-- `git merge` - Apply the commits from one branch onto another branch. (Default: Fast forward merge)
+- `git branch my-new-feature`: 現在のブランチから新しいブランチを作成します。
+- `git checkout my-new-feature`: 履歴内の別バージョンに作業ディレクトリを切り替えます。
+- `git merge`: あるブランチのコミットを別のブランチに適用します（既定ではFast-forwardマージ）。
 
 <!-- > [!TIP]
-> You can perform a simple "undo" of the last commit with `git reset --soft HEAD~1`. For VS Code, use the Command Palette and search for `Undo Last Commit`. -->
+> `git reset --soft HEAD~1`を使うと、直前のコミットを簡単に取り消せます。VS Codeでは、コマンドパレットで`Undo Last Commit`を検索してください。 -->
 
 > [!TIP]
-> Git 2.23 introduced the `git switch` command to simplify branch management. You will likely see it referenced more in the future.
+> Git 2.23では、ブランチ管理を簡単にする`git switch`コマンドが導入されました。今後、このコマンドを目にする機会が増えるでしょう。
 
 <!-- Since Git 2.23 -->
 <!-- `git switch --create <branch name>` -->
 <!-- `git switch branch-name` -->
 
-### ⌨️ Activity 1: Commit to a branch (using the CLI)
+### ⌨️ アクティビティ1: CLIでブランチにコミットする
 
-Let's start a branch and practice committing changes to it.
+ブランチを作成し、そこに変更をコミットしてみましょう。
 
-1. Before we start, let's see what our history looks like. Notice that it is perfectly linear (no branches yet).
+1. まず履歴を確認します。まだブランチがなく、履歴が一直線になっていることを確認してください。
 
    ```bash
    git log --all --graph --oneline
@@ -138,14 +136,14 @@ Let's start a branch and practice committing changes to it.
 
    <img width="500px" src="https://github.com/user-attachments/assets/2055347b-28a5-40cd-9fcc-b57b2b44b857"/>
 
-1. Create a new branch and switch to it.
+1. 新しいブランチを作成して切り替えます。
 
    ```bash
    git branch fix-incomplete-high-score
    git checkout fix-incomplete-high-score
    ```
 
-1. Show a list of the available branches.
+1. 利用可能なブランチの一覧を表示します。
 
    ```bash
    git branch --list
@@ -153,9 +151,9 @@ Let's start a branch and practice committing changes to it.
 
    <img width="500px" src="https://github.com/user-attachments/assets/6eb8ba89-73b1-4398-b567-3833fa086d80"/>
 
-1. Open `index.js` so we can fix the high score feature.
+1. ハイスコア機能を修正するために`index.js`を開きます。
 
-1. On `line 41`, insert a variable for high score and then commit it.
+1. 41行目にハイスコア用の変数を追加し、コミットします。
 
    ```js
    let highScore = 0;
@@ -166,7 +164,7 @@ Let's start a branch and practice committing changes to it.
    git commit -m "Add new variable for tracking high score"
    ```
 
-1. On `line 61`, insert code to load the score from local storage and then commit it.
+1. 61行目にローカルストレージからスコアを読み込むコードを追加し、コミットします。
 
    ```js
    // Load high score from localStorage
@@ -179,7 +177,7 @@ Let's start a branch and practice committing changes to it.
    git commit -m "Add loading of stored high score"
    ```
 
-1. On `line 313` replace the `updateScore` function so it tracks the highest score, then commit it.
+1. 313行目の`updateScore`関数を置き換えて、ハイスコアを記録するようにし、コミットします。
 
    ```js
    function updateScore() {
@@ -199,7 +197,7 @@ Let's start a branch and practice committing changes to it.
    git commit -m "Add logic to keep track of highest score"
    ```
 
-1. Let's look at the history graph again. Notice our feature branch has 3 more commits than the `main` branch, and that our feature branch is marked with `HEAD` clarifying our current version.
+1. もう一度履歴のグラフを確認します。フィーチャーブランチに`main`より3つ多くコミットがあり、現在の位置を示す`HEAD`が付いています。
 
    ```bash
    git log --all --graph --oneline
@@ -207,15 +205,15 @@ Let's start a branch and practice committing changes to it.
 
    <img width="500px" src="https://github.com/user-attachments/assets/cf86fbf8-1efd-4ad8-a916-da129c1b4b4c"/>
 
-1. Switch back to the `main` branch.
+1. `main`ブランチに戻ります。
 
    ```bash
    git checkout main
    ```
 
-1. Merge the new feature.
+1. 新しい機能をマージします。
 
-   > 🪧 **Note:** For learning, we use the "not fast forward" option so the branch stays visible in the history. It will make our visual diagram more interesting to look at.
+   > 🪧 **注**: 学習のため、ブランチの履歴が見えるように「Fast-forwardしない」方法を使います。履歴の図がより分かりやすくなります。
 
    ```bash
    git merge --no-ff fix-incomplete-high-score -m "Fix high score tracker"
@@ -223,7 +221,7 @@ Let's start a branch and practice committing changes to it.
 
    <img width="500px" src="https://github.com/user-attachments/assets/6ee45d40-e25c-4c03-907c-063d57273a7e"/>
 
-1. Let's look at the history graph again. Notice the parallel branch that is now merged.
+1. 履歴のグラフをもう一度確認します。並行していたブランチがマージされたことが分かります。
 
    ```bash
    git log --all --graph --oneline
@@ -231,23 +229,23 @@ Let's start a branch and practice committing changes to it.
 
    <img width="500px" src="https://github.com/user-attachments/assets/44ac3dd2-9d2d-4551-9cb5-c03f05fabdd1"/>
 
-1. Remove the pointer/label to the feature branch, since it is now merged and no longer needed.
+1. マージ済みで不要になったフィーチャーブランチのポインター（ラベル）を削除します。
 
    ```bash
    git branch --delete fix-incomplete-high-score
    ```
 
-   > 🪧 **Note**: This does not delete the branch content, just the name used for referencing it.
+   > 🪧 **注**: ブランチの内容ではなく、ブランチを参照するための名前が削除されます。
 
-### ⌨️ Activity 2: Commit to a branch (using VS Code)
+### ⌨️ アクティビティ2: VS Codeでブランチにコミットする
 
-1. In the left navigation, open the **Source Control** tab. Make sure the **Graph** panel is still visible (from step 3). Let's watch it update as we apply changes.
+1. 左側のナビゲーションで**ソース管理**タブを開きます。ステップ3で表示した**グラフ**パネルが見えることを確認し、変更に応じた更新を見てみましょう。
 
-1. In the lower status bar on the left, click the branch name `main`. A menu will appear with options.
+1. 左下のステータスバーにあるブランチ名`main`をクリックします。選択肢が表示されます。
 
    <img width="350px" src="https://github.com/user-attachments/assets/ca6c38bc-631e-48f4-980b-434a9b0f0fc1"/><br/>
 
-1. Select the **Create new branch...** option and use the below name.
+1. **新しいブランチの作成...**を選び、次の名前を入力します。
 
    <img width="350px" src="https://github.com/user-attachments/assets/d3f26f30-3f8f-4cbb-8fb2-5754838b0fdf"/>
 
@@ -257,35 +255,35 @@ Let's start a branch and practice committing changes to it.
 
    <img width="350px" src="https://github.com/user-attachments/assets/e3ce472c-650c-4674-a778-ad2e310ef0c6"/>
 
-1. Open `index.html`. On `line 21`, insert a new element for showing the current level, then commit the change.
+1. `index.html`を開きます。21行目に現在のレベルを表示する要素を追加し、変更をコミットします。
 
    ```diff
-   <h3>Level</h3>
+   <h3>レベル</h3>
    <div class="score" id="level">1</div>
    ```
 
-   Commit message
+   コミットメッセージ:
 
-   ```bash
+   ```txt
    Add element to display current level
    ```
 
-1. Open `index.js` so we can add the level counter.
+1. レベルカウンターを追加するために`index.js`を開きます。
 
-1. On `line 42`, add 2 variables for tracking level, then commit the change.
+1. 42行目にレベルを記録する変数を2つ追加し、変更をコミットします。
 
    ```js
    let level = 1;
    let patternsCleared = 0;
    ```
 
-   Commit Message
+   コミットメッセージ:
 
-   ```bash
+   ```txt
    Add variables for level and clear counter
    ```
 
-1. On `line 273`, replace the `checkPatternMatch` method with the following, then commit the change.
+1. 273行目の`checkPatternMatch`関数を次の内容に置き換え、変更をコミットします。
 
    ```js
    function checkPatternMatch() {
@@ -309,23 +307,23 @@ Let's start a branch and practice committing changes to it.
    }
    ```
 
-   Commit Message
+   コミットメッセージ:
 
-   ```bash
+   ```txt
    Add logic to calculate level
    ```
 
-1. Notice the **Graph** panel shows the entire history: the new commits, the previous branch, and also the original commits.
+1. **グラフ**パネルで、追加したコミット、以前のブランチ、最初のコミットを含む履歴全体を確認します。
 
    <img width="350px" src="https://github.com/user-attachments/assets/66b8c419-3935-46e8-9905-b6ed4f5de75c"/>
 
-1. To prepare for merging, click the branch name again and select the `main` branch.
+1. マージの準備として、もう一度ブランチ名をクリックし、`main`ブランチを選択します。
 
    <img width="350px" src="https://github.com/user-attachments/assets/133f6dfa-c2fc-44e0-a945-4a62101abcf6"/><br/>
 
    <img width="350px" src="https://github.com/user-attachments/assets/1c2e4ce9-3c10-4fb0-9eba-e789bd1de525"/>
 
-1. Click the three dot menu (`...`), then `Branch`, and select `Merge...`. Notice it performed a normal **Fast Forward** style merge.
+1. 三点メニュー（`...`）をクリックし、**ブランチ**から**マージ...**を選びます。通常の**Fast-forward**形式でマージされたことを確認します。
 
    <img width="350px" src="https://github.com/user-attachments/assets/7b21ad36-5012-4fb2-a30a-c02a5884ea52"/><br/>
 
@@ -333,17 +331,17 @@ Let's start a branch and practice committing changes to it.
 
    <img width="350px" src="https://github.com/user-attachments/assets/7492e9f2-ceb4-4c10-a5da-8a20d0b59441"/>
 
-1. Click the three dot menu (`...`), then `Branch`, and select `Delete Branch...`.
+1. 三点メニュー（`...`）をクリックし、**ブランチ**から**ブランチの削除...**を選びます。
 
    <img width="350px" src="https://github.com/user-attachments/assets/7b21ad36-5012-4fb2-a30a-c02a5884ea52"/><br/>
 
    <img width="350px" src="https://github.com/user-attachments/assets/b75f4349-c3da-4228-95c9-9025c33f01c2"/>
 
-1. With both branches merged, Mona should already be busy checking your work. Give her a moment and keep watch in the comments. You will see her respond with progress info and the next steps.
+1. 2つのブランチがマージされると、Monaが作業を確認します。少し待ってコメントを確認しましょう。進捗状況と次のステップが返信されます。
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>うまくいかない場合 🤷</summary><br/>
 
-- If you made a typo in your branch name, you can rename it with `git branch --move old-name new-name`
+- ブランチ名を間違えた場合は、`git branch --move old-name new-name`で名前を変更できます。
 
 </details>

@@ -116,9 +116,9 @@ jobs:
           vars: |
             step_number: 5
             results_table:
-              - description: "Merged high score branch"
+              - description: "ハイスコアのブランチをマージする"
                 passed: ${{ steps.check-for-high-score-tracker-merge-commit.outcome == 'success' }}
-              - description: "Merged add level counter branch"
+              - description: "レベルカウンター追加ブランチをマージする"
                 passed: ${{ steps.check-calculate-level-commit.outcome == 'success' }}
 
       # END: Check practical exercise

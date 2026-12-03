@@ -1,52 +1,52 @@
-# Introduction to Git
+# Git入門
 
-_Use Git version control to work on a game using command line (CLI) and VS Code._
+_コマンドライン（CLI）とVS Codeを使って、ゲームを作りながらGitによるバージョン管理を学びます。_
 
-## Welcome
+## はじめに
 
-- **Who is this for**: Beginner developers who want to learn Git version control
-- **What you'll learn**: Fundamental Git concepts including commits, branches, history, and collaboration basics
-- **What you'll build**: You'll create a Git repository, add a sample code, then develop some simple features.
-- **Prerequisites**:
+- **対象者**: Gitによるバージョン管理を学びたい、開発初心者の方
+- **学べること**: コミット、ブランチ、履歴、共同作業の基本など、Gitの基礎概念
+- **作るもの**: Gitリポジトリを作成し、サンプルコードを追加して、簡単な機能を開発します。
+- **前提条件**:
 
-  - No prior Git or version control experience required.
-  - Recommended: Basic familiarity with Command Line Interfaces (CLI)
-  - Recommended: Basic familiarity with Visual Studio Code.
+  - Gitやバージョン管理の経験は必要ありません。
+  - 推奨: コマンドラインインターフェース（CLI）の基本的な操作に慣れていること
+  - 推奨: Visual Studio Codeの基本的な操作に慣れていること
 
-- **How long**: This exercise takes less than 60 minutes to complete.
+- **所要時間**: 60分以内
 
-In this exercise, you will:
+この演習では、次のことを学びます。
 
-1. Understand what version control is and why developers use it.
-1. Configure your Git identity.
-1. Create your first repository and make commits.
-1. View project history and compare file changes.
-1. Work with branches to experiment safely.
-1. Learn about Git collaboration concepts.
+1. バージョン管理とは何か、開発者がなぜ使うのかを理解する。
+1. Gitのユーザー情報を設定する。
+1. 最初のリポジトリを作成し、コミットする。
+1. プロジェクトの履歴を確認し、ファイルの変更を比較する。
+1. ブランチを使って安全に試行錯誤する。
+1. Gitを使った共同作業の概念を学ぶ。
 
-### How to start this exercise
+### 演習の始め方
 
-Simply copy the exercise to your account, then give your favorite Octocat (Mona) **about 20 seconds** to prepare the first lesson, then **refresh the page**.
+演習を自分のアカウントにコピーしたら、お気に入りのOctocat（Mona）が最初のレッスンを準備するまで**約20秒**待ち、ページを**再読み込み**してください。
 
-[![](https://img.shields.io/badge/Copy%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=skills&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git&description=Exercise:+Introduction+to+Git&visibility=public)
+[![](https://img.shields.io/badge/演習をコピー-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=skills&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git-ja&description=Exercise:+Introduction+to+Git&visibility=public)
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>うまくいかない場合 🤷</summary><br/>
 
-When copying the exercise, we recommend the following settings:
+演習をコピーするときは、次の設定をおすすめします。
 
-- For owner, choose your personal account or an organization to host the repository.
+- Ownerには、リポジトリを置く個人アカウントまたはOrganizationを選択してください。
 
-- We recommend creating a public repository, since private repositories will use Actions minutes.
+- PrivateリポジトリではActionsの実行時間を消費するため、Publicリポジトリの作成をおすすめします。
 
-If the exercise isn't ready in 20 seconds, please check the [Actions](../../actions) tab.
+20秒経っても演習の準備ができない場合は、[Actions](../../actions)タブを確認してください。
 
-- Check to see if a job is running. Sometimes it simply takes a bit longer.
+- 実行中のジョブがないか確認してください。準備にもう少し時間がかかることがあります。
 
-- If the page shows a failed job, please submit an issue. Nice, you found a bug! 🐛
+- ジョブが失敗している場合は、issueを作成してください。バグを見つけましたね！🐛
 
 </details>
 
 ---
 
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+&copy; 2025 GitHub &bull; [行動規範](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MITライセンス](https://gh.io/mit)

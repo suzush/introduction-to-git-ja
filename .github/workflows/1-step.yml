@@ -87,7 +87,7 @@ jobs:
           vars: |
             step_number: 1
             results_table:
-              - description: "Set username and email in global Git config"
+              - description: "Gitのグローバル設定にユーザー名とメールアドレスを設定する"
                 passed: ${{ steps.check-for-global-config-change.outcome == 'success' }}
 
       # END: Check practical exercise

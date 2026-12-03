@@ -20,8 +20,8 @@ jobs:
     name: Start Exercise
     uses: skills/exercise-toolkit/.github/workflows/start-exercise.yml@v0.7.0
     with:
-      exercise-title: "Introduction to Git"
-      intro-message: "Use Git version control to work on a game using command line (CLI) and VS Code"
+      exercise-title: "Git入門"
+      intro-message: "コマンドライン（CLI）とVS Codeを使って、ゲームを作りながらGitによるバージョン管理を学びます"
 
   replace_exercise_name:
     name: Replace exercise name in .devcontainer.json

@@ -345,7 +345,7 @@ function handleKeyPress(e) {
 // Toggle pause
 function togglePause() {
   isPaused = !isPaused;
-  document.getElementById("status").textContent = isPaused ? "Paused" : "Playing...";
+  document.getElementById("status").textContent = isPaused ? "一時停止中" : "プレイ中...";
 }
 
 // End game

@@ -117,9 +117,9 @@ jobs:
           vars: |
             step_number: 4
             results_table:
-              - description: "Create html element commit"
+              - description: "HTML要素を追加するコミットを作成する"
                 passed: ${{ steps.check-for-html-element-commit.outcome == 'success' }}
-              - description: "Create pattern commit"
+              - description: "パターンを変更するコミットを作成する"
                 passed: ${{ steps.check-for-pattern-commit.outcome == 'success' }}
 
       # END: Check practical exercise

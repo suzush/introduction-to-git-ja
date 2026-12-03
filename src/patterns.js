@@ -1,7 +1,7 @@
 // Coding error patterns (5x5)
 const ERROR_PATTERNS = [
   {
-    name: "Null Pointer",
+    name: "ヌルポインター",
     pattern: [
       [1, 1, 1, 1, 1],
       [1, 0, 0, 0, 1],
@@ -11,7 +11,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Memory Leak",
+    name: "メモリーリーク",
     pattern: [
       [0, 1, 1, 1, 0],
       [1, 0, 0, 0, 1],
@@ -21,7 +21,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Off By One",
+    name: "オフバイワン",
     pattern: [
       [0, 0, 1, 0, 0],
       [0, 1, 1, 0, 0],
@@ -31,7 +31,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Race Condition",
+    name: "競合状態",
     pattern: [
       [1, 1, 1, 1, 0],
       [1, 0, 0, 0, 1],
@@ -41,7 +41,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Infinite Loop",
+    name: "無限ループ",
     pattern: [
       [0, 1, 1, 1, 0],
       [1, 0, 0, 0, 1],
@@ -51,7 +51,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Syntax Error",
+    name: "構文エラー",
     pattern: [
       [1, 1, 1, 1, 1],
       [0, 0, 1, 0, 0],
@@ -61,7 +61,7 @@ const ERROR_PATTERNS = [
     ],
   },
   {
-    name: "Type Mismatch",
+    name: "型の不一致",
     pattern: [
       [1, 0, 0, 0, 1],
       [0, 1, 0, 1, 0],

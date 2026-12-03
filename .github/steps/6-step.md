@@ -1,33 +1,33 @@
-## Step 6: Introduction to Collaboration
+## ステップ6: 共同作業の紹介
 
-Nice work! You've mastered local Git operations and our game is now safe to experiment developing new features! 🎉
+お疲れさまでした！ローカルでのGit操作を習得し、新機能を安全に試せるようになりました！🎉
 
-But.. the really fun development happens in teams, not alone. That is another exercise, but let's start exploring the topic.
+ただし、本当に楽しい開発は一人ではなく、チームで進めるものです。詳しくは別の演習で扱いますが、ここでは概要を見てみましょう。
 
-### 📖 Theory: Git Collaboration Concepts
+### 📖 理論: Gitを使った共同作業
 
-Since branches provide powerful parallelism to work on different features independently, a natural extension is to enable multiple people to work in parallel.
+ブランチを使うと、異なる機能を独立して並行開発できます。その自然な発展として、複数の人が並行して作業できるようになります。
 
-At the beginning, we mentioned Git is a "distributed" version control system, this means it can share changes with other copies of the same repository!
+最初に説明したように、Gitは「分散型」バージョン管理システムです。これは、同じリポジトリの別のコピーと変更を共有できるということです。
 
-### What does collaboration look like?
+### 共同作業の流れ
 
-Here is a typical workflow:
+一般的なワークフローは次のとおりです。
 
-1. Copy a repository to your local machine (called **cloning**).
-1. Create branches and develop new features.
-1. Publish your changes to a remote repository, somewhere others can also access (called **pushing**).
-1. Other developers decide if they like your changes. If so, they merge them into their version of the project (called **pulling**).
-1. Additionally, you might proactively ask another developer to integrate your changes into their copy (called a **pull request**).
+1. リポジトリを自分のコンピューターにコピーします（**クローン**）。
+1. ブランチを作成して新しい機能を開発します。
+1. 他の人もアクセスできるリモートリポジトリに変更を公開します（**プッシュ**）。
+1. 他の開発者が変更を確認し、問題がなければ自分たちのプロジェクトに取り込みます（**プル**）。
+1. さらに、他の開発者に変更を取り込んでもらうよう依頼することもできます（**プルリクエスト**）。
 
-### ⌨️ Activity: Quick Review
+### ⌨️ アクティビティ: 簡単な振り返り
 
-Answer one quick question for Mona, and she will share the final review! 🎉
+Monaの質問に1つ答えて、最後のレビューを受け取りましょう！🎉
 
-**What is your favorite feature of Git?**
+**Gitで一番気に入った機能は何ですか？**
 
-- [ ] It's free and open source. 😍
-- [ ] I don't need internet to use it. 🛜
-- [ ] I can use it with any operating system. 🍎🪟🐧
-- [ ] The detailed history (if I write good messages). ✨
-- [ ] That I might never write `final_really.zip` ever again! 😎
+- [ ] 無料でオープンソースであること。😍
+- [ ] インターネットがなくても使えること。🛜
+- [ ] どのオペレーティングシステムでも使えること。🍎🪟🐧
+- [ ] 詳細な履歴を確認できること（分かりやすいメッセージを書けば）。✨
+- [ ] もう`final_really.zip`と名付けなくてよくなること！😎

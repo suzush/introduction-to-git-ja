@@ -92,7 +92,7 @@ jobs:
           vars: |
             step_number: 3
             results_table:
-              - description: "Preview a past commit then returned to the latest commit"
+              - description: "過去のコミットを表示した後、最新のコミットに戻る"
                 passed: ${{ steps.check-current-head-location.outcome == 'success' }}
 
       # END: Check practical exercise

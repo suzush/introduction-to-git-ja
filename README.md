@@ -28,7 +28,7 @@ _コマンドライン（CLI）とVS Codeを使って、ゲームを作りなが
 
 演習を自分のアカウントにコピーしたら、お気に入りのOctocat（Mona）が最初のレッスンを準備するまで**約20秒**待ち、ページを**再読み込み**してください。
 
-[![](https://img.shields.io/badge/演習をコピー-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=skills&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git-ja&description=Exercise:+Introduction+to+Git&visibility=public)
+[![](https://img.shields.io/badge/演習をコピー-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=suzush&template_name=introduction-to-git&owner=%40me&name=skills-introduction-to-git-ja&description=Exercise:+Introduction+to+Git&visibility=public)
 
 <details>
 <summary>うまくいかない場合 🤷</summary><br/>
